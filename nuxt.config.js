@@ -5,21 +5,26 @@ export default defineNuxtConfig({
   compatibilityDate: '2025-07-15',
   devtools: { enabled: true },
 
+  modules: ['@nuxtjs/supabase', 'shadcn-nuxt'],
+
+  css: ['~/assets/css/tailwind.css'],
+
+  supabase: {
+    redirect: false,
+  },
+
+  shadcn: {
+    prefix: '',
+    componentDir: './app/components/ui',
+  },
+
   vite: {
     plugins: [tailwindcss()],
   },
 
-  modules: ['shadcn-nuxt'],
-
-  shadcn: {
-    /**
-     * Prefix for all the imported component
-     */
-    prefix: '',
-    /**
-     * Directory that the component lives in.
-     * @default "@/components/ui"
-     */
-    componentDir: 'components/ui',
+  // Project is pure JavaScript — disable Nuxt's TS typecheck tooling.
+  typescript: {
+    typeCheck: false,
+    strict: false,
   },
 })

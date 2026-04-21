@@ -1,0 +1,9 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(npx shadcn-vue@latest add card button badge dialog input label select textarea separator scroll-area --yes --overwrite)",
+      "Bash(curl:*)",
+      "Bash(npx supabase:*)"
+    ]
+  }
+}
